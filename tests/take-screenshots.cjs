@@ -72,7 +72,7 @@ function toUrl(file, query) {
   return query ? base + '?' + query : base;
 }
 
-/* 清单里只记仓库内相对路径（app/xxx.html?查询串），
+/* 清单里只记仓库内相对路径（形如 app/sidebar.html?listing=vacant），
  * 不记本机绝对路径：清单要能跟着仓库走，换机器打开也能定位到同一个页面。 */
 function toRelUrl(file, query) {
   const rel = path.relative(ROOT, file).replace(/\\/g, '/');
