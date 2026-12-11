@@ -1,0 +1,22 @@
+# 命令: node tests/take-screenshots.cjs
+# 工作目录: 仓库根目录
+# 开始时间: 2026-12-11T02:34:33.921Z
+# 退出码: 0
+
+[OK] 01-state-vacant.png  60573 bytes  520x1100
+[OK] 02-state-reserved.png  69925 bytes  520x1100
+[OK] 03-state-locked.png  64546 bytes  520x1100
+[OK] 04-state-leased.png  65273 bytes  520x1100
+[OK] 05-reserve-modal.png  42827 bytes  860x720
+[OK] 06-reserve-modal-7days.png  42770 bytes  860x720
+[OK] 07-reserved-other-locked.png  69845 bytes  520x1100
+[OK] 08-extend-disabled.png  69985 bytes  520x1100
+[OK] 09-release-modal.png  41897 bytes  860x620
+[OK] 10-conflict-toast.png  56292 bytes  860x760
+[OK] 11-photo-missing.png  48072 bytes  520x1000
+[OK] 12-history-empty.png  50671 bytes  520x900
+[OK] 13-error-toast.png  44143 bytes  860x620
+[OK] 14-boards-overview.png  140222 bytes  2000x1200
+截图总数: 14  失败: 0
+清单文件: docs/screenshots/manifest.json
+

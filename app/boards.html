@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>房源侧栏 · 状态画板（会员空间平台 · S1-PROTO-021）</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<h1 style="padding:24px 24px 0;margin:0;font-size:20px">房源侧栏 · 状态画板（宽 480px）</h1>
+<p style="padding:6px 24px 0;margin:0;color:var(--td-text-secondary)">每一块画板都是同一份代码在不同 mock 数据下的真实渲染结果，虚构数据。</p>
+<div class="boards" id="boards"></div>
+<script src="assets/domain.js"></script>
+<script src="assets/mock-data.js"></script>
+<script src="assets/mock-api.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var D = window.ProtoDomain;
+  var M = window.ProtoMock;
+  var API = window.ProtoApi;
+  var boards = [
+    { key: 'vacant', title: '画板 1 · 空置', note: 'AC1' },
+    { key: 'reserved', title: '画板 2 · 已预留（他人预留）', note: 'AC1 / AC3' },
+    { key: 'reserved_mine', title: '画板 3 · 已预留（本人，可延长）', note: 'AC1' },
+    { key: 'reserved_extended', title: '画板 4 · 已预留（已延长 1 次）', note: 'AC1 / AC4' },
+    { key: 'locked', title: '画板 5 · 已锁定', note: 'AC1' },
+    { key: 'leased', title: '画板 6 · 已出租', note: 'AC1' },
+    { key: 'photo_missing', title: '画板 7 · 照片缺失', note: '边界状态' },
+    { key: 'history_empty', title: '画板 8 · 状态历史为空', note: '边界状态' }
+  ];
+  var host = document.getElementById('boards');
+  boards.forEach(function (b) {
+    var wrap = document.createElement('div');
+    wrap.className = 'board';
+    wrap.setAttribute('data-board', b.key);
+    var cap = document.createElement('div');
+    cap.className = 'cap';
+    cap.innerHTML = b.title + '<small>' + b.note + '</small>';
+    wrap.appendChild(cap);
+    var holder = document.createElement('div');
+    holder.setAttribute('data-board-body', b.key);
+    wrap.appendChild(holder);
+    host.appendChild(wrap);
+    var listing = API.snapshot(b.key);
+    var actor = (b.key === 'reserved') ? M.actors.me : M.actors.me;
+    var view = D.buildView(listing, actor, M.NOW);
+    holder.innerHTML = window.ProtoApp.sidebarHtml(view);
+    window.ProtoApp.setHint(view, holder);
+  });
+})();
+</script>
+</body>
+</html>

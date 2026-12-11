@@ -1,0 +1,72 @@
+# AC 状态同值日志（由 node scripts/make-ac-log.cjs 生成，请勿手改）
+# 字段：AC | 状态项 | 期望值 | 实测值 | 证据文件
+# DOM 实测来源：docs/checks/dom-tests.json（无头浏览器真实点击，63 条用例，通过 63，失败 0）
+# 截图来源：docs/screenshots/manifest.json（14 张真实截取 PNG）
+# 生成时间：2026-12-11T02:34:55.299Z
+
+AC1 | 状态 vacant 的侧栏状态标签正确 | 空置 | 空置 | docs/screenshots/01-state-vacant.png | PASS
+AC1 | 状态 vacant 的徽标 class 正确 | vacant | vacant | docs/checks/dom-tests.json | PASS
+AC1 | 状态 reserved 的侧栏状态标签正确 | 已预留 | 已预留 | docs/screenshots/02-state-reserved.png | PASS
+AC1 | 状态 reserved 的徽标 class 正确 | reserved | reserved | docs/checks/dom-tests.json | PASS
+AC1 | 状态 locked 的侧栏状态标签正确 | 已锁定 | 已锁定 | docs/screenshots/03-state-locked.png | PASS
+AC1 | 状态 locked 的徽标 class 正确 | locked | locked | docs/checks/dom-tests.json | PASS
+AC1 | 状态 leased 的侧栏状态标签正确 | 已出租 | 已出租 | docs/screenshots/04-state-leased.png | PASS
+AC1 | 状态 leased 的徽标 class 正确 | leased | leased | docs/checks/dom-tests.json | PASS
+AC1 | 侧栏宽度标记为 480px | 480 | 480 | docs/checks/dom-tests.json | PASS
+AC1 | 侧栏实际渲染宽度为 480px | 480 | 480 | docs/screenshots/01-state-vacant.png | PASS
+AC1 | 基础信息含字段「房源编号」 | true | true | docs/checks/dom-tests.json | PASS
+AC1 | 基础信息含字段「楼层」 | true | true | docs/checks/dom-tests.json | PASS
+AC1 | 基础信息含字段「面积」 | true | true | docs/checks/dom-tests.json | PASS
+AC1 | 基础信息含字段「工位数」 | true | true | docs/checks/dom-tests.json | PASS
+AC1 | 基础信息含字段「朝向」 | true | true | docs/checks/dom-tests.json | PASS
+AC1 | 配套含窗户 | true | true | docs/checks/dom-tests.json | PASS
+AC1 | 配套含独立空调 | true | true | docs/checks/dom-tests.json | PASS
+AC1 | 配套含白板墙 | true | true | docs/checks/dom-tests.json | PASS
+AC1 | 实景照片位 4 张 | 4 | 4 | docs/checks/dom-tests.json | PASS
+AC1 | 价格以元显示 | true | true | docs/checks/dom-tests.json | PASS
+AC1 | 状态历史区块存在 | true | true | docs/checks/dom-tests.json | PASS
+AC2 | 预留弹窗已打开 | true | true | docs/checks/dom-tests.json | PASS
+AC2 | 预留天数可选项数量 | 7 | 7 | docs/checks/dom-tests.json | PASS
+AC2 | 预留天数可选项为 1-7 | 1,2,3,4,5,6,7 | 1,2,3,4,5,6,7 | docs/checks/dom-tests.json | PASS
+AC2 | 预留弹窗默认选中天数 | 3 | 3 | docs/screenshots/05-reserve-modal.png | PASS
+AC2 | 默认 3 天在 UI 上高亮 | 3 | 3 | docs/screenshots/05-reserve-modal.png | PASS
+AC2 | 弹窗摘要显示默认 3 天 | 3 | 3 | docs/screenshots/05-reserve-modal.png | PASS
+AC2 | 弹窗含关联线索选择 | true | true | docs/checks/dom-tests.json | PASS
+AC2 | 关联线索选项数量 | 3 | 3 | docs/checks/dom-tests.json | PASS
+AC2 | 切换到 7 天后摘要更新为 7 | 7 | 7 | docs/screenshots/06-reserve-modal-7days.png | PASS
+AC2 | 确认预留后状态变为已预留 | 已预留 | 已预留 | docs/checks/dom-tests.json | PASS
+AC2 | 确认预留后出现预留成功提示 | true | true | docs/checks/dom-tests.json | PASS
+AC3 | 他人已预留时预留按钮置灰 | true | true | docs/screenshots/02-state-reserved.png | PASS
+AC3 | 显示预留人姓名 | 周明轩（演示账号） | 周明轩（演示账号） | docs/screenshots/02-state-reserved.png | PASS
+AC3 | 显示剩余时间 | true | true | docs/screenshots/02-state-reserved.png | PASS
+AC3 | 置灰原因提示包含预留人 | true | true | docs/screenshots/02-state-reserved.png | PASS
+AC3 | 并发冲突提示标题 | 已被他人预留 | 已被他人预留 | docs/screenshots/10-conflict-toast.png | PASS
+AC3 | 并发冲突提示包含剩余时间 | true | true | docs/screenshots/10-conflict-toast.png | PASS
+AC3 | 冲突后房源状态显示为已预留 | 已预留 | 已预留 | docs/checks/dom-tests.json | PASS
+AC3 | 冲突后预留按钮变为置灰 | true | true | docs/checks/dom-tests.json | PASS
+AC4 | 已延长 1 次后延长按钮置灰 | true | true | docs/screenshots/08-extend-disabled.png | PASS
+AC4 | 侧栏显示延长次数 1/1 | 1 / 1 | 1 / 1 | docs/screenshots/08-extend-disabled.png | PASS
+AC4 | 置灰原因提示为已达上限 | true | true | docs/screenshots/08-extend-disabled.png | PASS
+AC4 | 未延长时延长按钮可点 | true | true | docs/checks/dom-tests.json | PASS
+AC4 | 延长后次数变为 1/1 | 1 / 1 | 1 / 1 | docs/checks/dom-tests.json | PASS
+AC4 | 延长后延长按钮置灰 | true | true | docs/checks/dom-tests.json | PASS
+REL | 预留人可释放 | true | true | docs/checks/dom-tests.json | PASS
+REL | 释放弹窗已打开 | true | true | docs/checks/dom-tests.json | PASS
+REL | 释放后状态回到空置 | 空置 | 空置 | docs/checks/dom-tests.json | PASS
+REL | 非预留人不可释放 | true | true | docs/checks/dom-tests.json | PASS
+REL | 主管可释放 | true | true | docs/checks/dom-tests.json | PASS
+LOCK | 创建报价后状态变为已锁定 | 已锁定 | 已锁定 | docs/checks/dom-tests.json | PASS
+LOCK | 侧栏显示关联报价编号 | true | true | docs/checks/dom-tests.json | PASS
+LEASE | 显示租户企业 | 虚构企业·南屿智能（示例） | 虚构企业·南屿智能（示例） | docs/checks/dom-tests.json | PASS
+LEASE | 显示合同到期日 | 2027-03-31 | 2027-03-31 | docs/checks/dom-tests.json | PASS
+EDGE | 照片缺失位数量 | 2 | 2 | docs/checks/dom-tests.json | PASS
+EDGE | 照片位总数仍为 4 | 4 | 4 | docs/checks/dom-tests.json | PASS
+EDGE | 状态历史为空时显示空态 | true | true | docs/checks/dom-tests.json | PASS
+AC1 | 画板总览页侧栏画板数量 | 8 | 8 | docs/screenshots/14-boards-overview.png | PASS
+AC1 | 画板总览页含状态「空置」 | true | true | docs/screenshots/14-boards-overview.png | PASS
+AC1 | 画板总览页含状态「已预留」 | true | true | docs/screenshots/14-boards-overview.png | PASS
+AC1 | 画板总览页含状态「已锁定」 | true | true | docs/screenshots/14-boards-overview.png | PASS
+AC1 | 画板总览页含状态「已出租」 | true | true | docs/screenshots/14-boards-overview.png | PASS
+
+# 汇总：AC 用例 63 条，通过 63 条，失败 0 条
+# 截图证据 14 张，全部由 tests/take-screenshots.cjs 无头浏览器真实截取本工程页面

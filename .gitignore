@@ -1,0 +1,12 @@
+# 本机临时目录与浏览器 profile，不入库
+_tmp*/
+*.log.tmp
+
+# 本地产物
+node_modules/
+.venv/
+dist/
+build/
+.DS_Store
+
+# 注意：docs/checks/*.log 是本单的证据文件（真实测试输出），必须入库，不要加 *.log 规则。

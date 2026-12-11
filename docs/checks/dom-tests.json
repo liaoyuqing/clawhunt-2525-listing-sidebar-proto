@@ -1,0 +1,578 @@
+{
+  "runner": "tests/run-dom-tests.cjs",
+  "browser": "msedge.exe",
+  "harness": "tests/dom-harness.html",
+  "generatedAt": "2026-12-11T02:34:33.683Z",
+  "total": 63,
+  "passed": 63,
+  "failed": 0,
+  "results": [
+    {
+      "id": "AC1-vacant",
+      "ac": "AC1",
+      "name": "状态 vacant 的侧栏状态标签正确",
+      "expected": "空置",
+      "actual": "空置",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC1-vacant-badge",
+      "ac": "AC1",
+      "name": "状态 vacant 的徽标 class 正确",
+      "expected": "vacant",
+      "actual": "vacant",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC1-reserved",
+      "ac": "AC1",
+      "name": "状态 reserved 的侧栏状态标签正确",
+      "expected": "已预留",
+      "actual": "已预留",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC1-reserved-badge",
+      "ac": "AC1",
+      "name": "状态 reserved 的徽标 class 正确",
+      "expected": "reserved",
+      "actual": "reserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC1-locked",
+      "ac": "AC1",
+      "name": "状态 locked 的侧栏状态标签正确",
+      "expected": "已锁定",
+      "actual": "已锁定",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC1-locked-badge",
+      "ac": "AC1",
+      "name": "状态 locked 的徽标 class 正确",
+      "expected": "locked",
+      "actual": "locked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC1-leased",
+      "ac": "AC1",
+      "name": "状态 leased 的侧栏状态标签正确",
+      "expected": "已出租",
+      "actual": "已出租",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC1-leased-badge",
+      "ac": "AC1",
+      "name": "状态 leased 的徽标 class 正确",
+      "expected": "leased",
+      "actual": "leased",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC1-width",
+      "ac": "AC1",
+      "name": "侧栏宽度标记为 480px",
+      "expected": "480",
+      "actual": "480",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC1-width-css",
+      "ac": "AC1",
+      "name": "侧栏实际渲染宽度为 480px",
+      "expected": "480",
+      "actual": "480",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC1-field-房源编号",
+      "ac": "AC1",
+      "name": "基础信息含字段「房源编号」",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "房源编号 / 所在园区 / 楼层 / 面积 / 工位数 / 朝向"
+    },
+    {
+      "id": "AC1-field-楼层",
+      "ac": "AC1",
+      "name": "基础信息含字段「楼层」",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "房源编号 / 所在园区 / 楼层 / 面积 / 工位数 / 朝向"
+    },
+    {
+      "id": "AC1-field-面积",
+      "ac": "AC1",
+      "name": "基础信息含字段「面积」",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "房源编号 / 所在园区 / 楼层 / 面积 / 工位数 / 朝向"
+    },
+    {
+      "id": "AC1-field-工位数",
+      "ac": "AC1",
+      "name": "基础信息含字段「工位数」",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "房源编号 / 所在园区 / 楼层 / 面积 / 工位数 / 朝向"
+    },
+    {
+      "id": "AC1-field-朝向",
+      "ac": "AC1",
+      "name": "基础信息含字段「朝向」",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "房源编号 / 所在园区 / 楼层 / 面积 / 工位数 / 朝向"
+    },
+    {
+      "id": "AC1-amenity-window",
+      "ac": "AC1",
+      "name": "配套含窗户",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "窗户 / 独立空调 / 白板墙"
+    },
+    {
+      "id": "AC1-amenity-ac",
+      "ac": "AC1",
+      "name": "配套含独立空调",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "窗户 / 独立空调 / 白板墙"
+    },
+    {
+      "id": "AC1-amenity-board",
+      "ac": "AC1",
+      "name": "配套含白板墙",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "窗户 / 独立空调 / 白板墙"
+    },
+    {
+      "id": "AC1-photos",
+      "ac": "AC1",
+      "name": "实景照片位 4 张",
+      "expected": "4",
+      "actual": "4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC1-price",
+      "ac": "AC1",
+      "name": "价格以元显示",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "26,000 元/工位·月"
+    },
+    {
+      "id": "AC1-history",
+      "ac": "AC1",
+      "name": "状态历史区块存在",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC2-modal",
+      "ac": "AC2",
+      "name": "预留弹窗已打开",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC2-count",
+      "ac": "AC2",
+      "name": "预留天数可选项数量",
+      "expected": "7",
+      "actual": "7",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC2-values",
+      "ac": "AC2",
+      "name": "预留天数可选项为 1-7",
+      "expected": "1,2,3,4,5,6,7",
+      "actual": "1,2,3,4,5,6,7",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC2-default",
+      "ac": "AC2",
+      "name": "预留弹窗默认选中天数",
+      "expected": "3",
+      "actual": "3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC2-default-highlight",
+      "ac": "AC2",
+      "name": "默认 3 天在 UI 上高亮",
+      "expected": "3",
+      "actual": "3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC2-summary",
+      "ac": "AC2",
+      "name": "弹窗摘要显示默认 3 天",
+      "expected": "3",
+      "actual": "3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC2-lead",
+      "ac": "AC2",
+      "name": "弹窗含关联线索选择",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC2-lead-options",
+      "ac": "AC2",
+      "name": "关联线索选项数量",
+      "expected": "3",
+      "actual": "3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC2-switch-7",
+      "ac": "AC2",
+      "name": "切换到 7 天后摘要更新为 7",
+      "expected": "7",
+      "actual": "7",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC2-after-status",
+      "ac": "AC2",
+      "name": "确认预留后状态变为已预留",
+      "expected": "已预留",
+      "actual": "已预留",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC2-after-toast",
+      "ac": "AC2",
+      "name": "确认预留后出现预留成功提示",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "预留成功"
+    },
+    {
+      "id": "AC3-disabled",
+      "ac": "AC3",
+      "name": "他人已预留时预留按钮置灰",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "disabled=true"
+    },
+    {
+      "id": "AC3-holder",
+      "ac": "AC3",
+      "name": "显示预留人姓名",
+      "expected": "周明轩（演示账号）",
+      "actual": "周明轩（演示账号）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC3-remaining",
+      "ac": "AC3",
+      "name": "显示剩余时间",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "23 小时 30 分钟"
+    },
+    {
+      "id": "AC3-hint",
+      "ac": "AC3",
+      "name": "置灰原因提示包含预留人",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "预留：该房源已被 周明轩（演示账号） 预留，无法再次预留；延长预留 3 天：只有预留人可以延长；释放：只有预留人或主管可以释放；创建报价并锁定：当前状态不可锁定"
+    },
+    {
+      "id": "AC3-conflict-title",
+      "ac": "AC3",
+      "name": "并发冲突提示标题",
+      "expected": "已被他人预留",
+      "actual": "已被他人预留",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC3-conflict-desc",
+      "ac": "AC3",
+      "name": "并发冲突提示包含剩余时间",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "周明轩（演示账号） 刚刚预留了该房源，剩余时间 3 天 0 小时，请更换房源或联系释放。"
+    },
+    {
+      "id": "AC3-conflict-status",
+      "ac": "AC3",
+      "name": "冲突后房源状态显示为已预留",
+      "expected": "已预留",
+      "actual": "已预留",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC3-conflict-disabled",
+      "ac": "AC3",
+      "name": "冲突后预留按钮变为置灰",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC4-disabled",
+      "ac": "AC4",
+      "name": "已延长 1 次后延长按钮置灰",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "disabled=true"
+    },
+    {
+      "id": "AC4-count",
+      "ac": "AC4",
+      "name": "侧栏显示延长次数 1/1",
+      "expected": "1 / 1",
+      "actual": "1 / 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC4-hint",
+      "ac": "AC4",
+      "name": "置灰原因提示为已达上限",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "预留：该房源已被 林一舟（演示账号） 预留，无法再次预留；延长预留 3 天：该预留已延长过 1 次，不能再次延长；创建报价并锁定：当前状态不可锁定"
+    },
+    {
+      "id": "AC4-enabled-before",
+      "ac": "AC4",
+      "name": "未延长时延长按钮可点",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC4-count-after",
+      "ac": "AC4",
+      "name": "延长后次数变为 1/1",
+      "expected": "1 / 1",
+      "actual": "1 / 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC4-disabled-after",
+      "ac": "AC4",
+      "name": "延长后延长按钮置灰",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "REL-holder-can",
+      "ac": "REL",
+      "name": "预留人可释放",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "REL-modal",
+      "ac": "REL",
+      "name": "释放弹窗已打开",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "REL-status",
+      "ac": "REL",
+      "name": "释放后状态回到空置",
+      "expected": "空置",
+      "actual": "空置",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "REL-other-blocked",
+      "ac": "REL",
+      "name": "非预留人不可释放",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "REL-supervisor-can",
+      "ac": "REL",
+      "name": "主管可释放",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "LOCK-status",
+      "ac": "LOCK",
+      "name": "创建报价后状态变为已锁定",
+      "expected": "已锁定",
+      "actual": "已锁定",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "LOCK-quote",
+      "ac": "LOCK",
+      "name": "侧栏显示关联报价编号",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "QT-2026-1540"
+    },
+    {
+      "id": "LEASE-tenant",
+      "ac": "LEASE",
+      "name": "显示租户企业",
+      "expected": "虚构企业·南屿智能（示例）",
+      "actual": "虚构企业·南屿智能（示例）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "LEASE-contract",
+      "ac": "LEASE",
+      "name": "显示合同到期日",
+      "expected": "2027-03-31",
+      "actual": "2027-03-31",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "EDGE-photo-missing",
+      "ac": "EDGE",
+      "name": "照片缺失位数量",
+      "expected": "2",
+      "actual": "2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "EDGE-photo-total",
+      "ac": "EDGE",
+      "name": "照片位总数仍为 4",
+      "expected": "4",
+      "actual": "4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "EDGE-history-empty",
+      "ac": "EDGE",
+      "name": "状态历史为空时显示空态",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AC1-boards-count",
+      "ac": "AC1",
+      "name": "画板总览页侧栏画板数量",
+      "expected": "8",
+      "actual": "8",
+      "pass": true,
+      "detail": "app/boards.html"
+    },
+    {
+      "id": "AC1-boards-空置",
+      "ac": "AC1",
+      "name": "画板总览页含状态「空置」",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "app/boards.html"
+    },
+    {
+      "id": "AC1-boards-已预留",
+      "ac": "AC1",
+      "name": "画板总览页含状态「已预留」",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "app/boards.html"
+    },
+    {
+      "id": "AC1-boards-已锁定",
+      "ac": "AC1",
+      "name": "画板总览页含状态「已锁定」",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "app/boards.html"
+    },
+    {
+      "id": "AC1-boards-已出租",
+      "ac": "AC1",
+      "name": "画板总览页含状态「已出租」",
+      "expected": "true",
+      "actual": "true",
+      "pass": true,
+      "detail": "app/boards.html"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DOM 交互测试台</title>
+<link rel="stylesheet" href="../app/assets/styles.css">
+</head>
+<body>
+<div class="app">
+  <main class="floorplan"><h1>DOM 交互测试台</h1><p class="sub">本页面只在自动化测试中使用。</p></main>
+  <div id="sidebar-root"></div>
+</div>
+<div id="layer"></div>
+<pre id="test-results">NOT_RUN</pre>
+<script src="../app/assets/domain.js"></script>
+<script src="../app/assets/mock-data.js"></script>
+<script src="../app/assets/mock-api.js"></script>
+<script src="../app/assets/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.ProtoDomain;
+  var M = window.ProtoMock;
+  var API = window.ProtoApi;
+  var App = window.ProtoApp;
+  var results = [];
+
+  function check(id, ac, name, expected, actual) {
+    var pass = String(expected) === String(actual);
+    results.push({ id: id, ac: ac, name: name, expected: String(expected), actual: String(actual), pass: pass, detail: '' });
+  }
+  function ok(id, ac, name, cond, detail) {
+    results.push({ id: id, ac: ac, name: name, expected: 'true', actual: String(!!cond), pass: !!cond, detail: detail || '' });
+  }
+  function q(sel) { return document.querySelector(sel); }
+  function qa(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function click(el) {
+    if (!el) throw new Error('元素不存在，无法点击');
+    el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+  }
+  function render(key, actor) {
+    App.state.listingKey = key;
+    App.state.actor = actor || M.actors.me;
+    App.state.now = M.NOW;
+    var root = q('#sidebar-root');
+    var v = App.renderSidebarInto(root);
+    App.bindSidebar(root);
+    App.setHint(v);
+    return v;
+  }
+  /* 每个独立用例前把接口桩复位到初始 mock 数据，避免用例之间互相污染 */
+  function fresh(key, actor) {
+    API.reset();
+    return render(key, actor);
+  }
+
+  function run() {
+    /* ---------- AC1：4 种状态画板齐全 ---------- */
+    ['vacant', 'reserved', 'locked', 'leased'].forEach(function (s) {
+      var v = fresh(s);
+      check('AC1-' + s, 'AC1', '状态 ' + s + ' 的侧栏状态标签正确', D.STATUS_LABEL[s], q('[data-field="status"]').textContent.trim());
+      check('AC1-' + s + '-badge', 'AC1', '状态 ' + s + ' 的徽标 class 正确', s, q('.badge').className.replace('badge ', ''));
+    });
+
+    var sb = q('.sidebar');
+    check('AC1-width', 'AC1', '侧栏宽度标记为 480px', '480', sb.getAttribute('data-sidebar-width'));
+    check('AC1-width-css', 'AC1', '侧栏实际渲染宽度为 480px', '480', String(Math.round(sb.getBoundingClientRect().width)));
+
+    var labels = qa('.kv dt').map(function (d) { return d.textContent.trim(); });
+    ['房源编号', '楼层', '面积', '工位数', '朝向'].forEach(function (need) {
+      ok('AC1-field-' + need, 'AC1', '基础信息含字段「' + need + '」', labels.indexOf(need) >= 0, labels.join(' / '));
+    });
+    var amen = qa('.tags .tag').map(function (x) { return x.textContent.trim(); });
+    ok('AC1-amenity-window', 'AC1', '配套含窗户', amen.indexOf('窗户') >= 0, amen.join(' / '));
+    ok('AC1-amenity-ac', 'AC1', '配套含独立空调', amen.indexOf('独立空调') >= 0, amen.join(' / '));
+    ok('AC1-amenity-board', 'AC1', '配套含白板墙', amen.indexOf('白板墙') >= 0, amen.join(' / '));
+    check('AC1-photos', 'AC1', '实景照片位 4 张', '4', String(qa('.photos .photo').length));
+    ok('AC1-price', 'AC1', '价格以元显示', q('[data-field="price"]').textContent.indexOf(' 元/') > 0, q('[data-field="price"]').textContent.trim());
+    ok('AC1-history', 'AC1', '状态历史区块存在', !!q('[data-block="history"], [data-block="history-empty"]'), '');
+
+    /* ---------- AC2：预留弹窗 1-7 天，默认 3 天 ---------- */
+    fresh('vacant');
+    click(q('[data-testid="reserve-button"]'));
+    ok('AC2-modal', 'AC2', '预留弹窗已打开', !!q('[data-modal="reserve"]'), '');
+    var dayInputs = qa('[name="reserveDays"]');
+    check('AC2-count', 'AC2', '预留天数可选项数量', '7', String(dayInputs.length));
+    check('AC2-values', 'AC2', '预留天数可选项为 1-7', '1,2,3,4,5,6,7', dayInputs.map(function (i) { return i.value; }).join(','));
+    var checked = q('[name="reserveDays"]:checked');
+    check('AC2-default', 'AC2', '预留弹窗默认选中天数', '3', checked ? checked.value : 'NONE');
+    check('AC2-default-highlight', 'AC2', '默认 3 天在 UI 上高亮', '3', q('.day-label.checked').getAttribute('data-day'));
+    check('AC2-summary', 'AC2', '弹窗摘要显示默认 3 天', '3', q('[data-field="modal-days"]').textContent.trim());
+    ok('AC2-lead', 'AC2', '弹窗含关联线索选择', !!q('[data-field="lead-select"]'), '');
+    check('AC2-lead-options', 'AC2', '关联线索选项数量', '3', String(qa('[data-field="lead-select"] option').length));
+
+    var seven = qa('[name="reserveDays"]').filter(function (i) { return i.value === '7'; })[0];
+    seven.checked = true;
+    seven.dispatchEvent(new Event('change', { bubbles: true }));
+    check('AC2-switch-7', 'AC2', '切换到 7 天后摘要更新为 7', '7', q('[data-field="modal-days"]').textContent.trim());
+
+    click(q('[data-testid="reserve-confirm"]'));
+    check('AC2-after-status', 'AC2', '确认预留后状态变为已预留', '已预留', q('[data-field="status"]').textContent.trim());
+    ok('AC2-after-toast', 'AC2', '确认预留后出现预留成功提示', q('[data-field="toast-title"]').textContent.indexOf('预留成功') >= 0, q('[data-field="toast-title"]').textContent);
+
+    /* ---------- AC3：他人已预留 → 预留按钮置灰 + 显示预留人与剩余时间 ---------- */
+    fresh('reserved', M.actors.me);
+    var reserveBtn = q('[data-testid="reserve-button"]');
+    ok('AC3-disabled', 'AC3', '他人已预留时预留按钮置灰', reserveBtn.disabled === true, 'disabled=' + reserveBtn.disabled);
+    check('AC3-holder', 'AC3', '显示预留人姓名', M.actors.other.name, q('[data-field="holder-name"]').textContent.replace('（他人）', '').trim());
+    var remText = q('[data-field="remaining"]').textContent.trim();
+    ok('AC3-remaining', 'AC3', '显示剩余时间', remText.length > 0 && remText !== '已到期', remText);
+    ok('AC3-hint', 'AC3', '置灰原因提示包含预留人', q('[data-field="action-hint"]').textContent.indexOf(M.actors.other.name) >= 0, q('[data-field="action-hint"]').textContent);
+
+    /* ---------- AC3：并发冲突——后提交者看到「已被他人预留」 ---------- */
+    fresh('vacant', M.actors.me);
+    API.simulateConcurrentReserve('vacant', { now: M.NOW });
+    click(q('[data-testid="reserve-button"]'));
+    click(q('[data-testid="reserve-confirm"]'));
+    var toastTitle = q('[data-field="toast-title"]') ? q('[data-field="toast-title"]').textContent.trim() : '';
+    var toastDesc = q('[data-field="toast-desc"]') ? q('[data-field="toast-desc"]').textContent.trim() : '';
+    check('AC3-conflict-title', 'AC3', '并发冲突提示标题', '已被他人预留', toastTitle);
+    ok('AC3-conflict-desc', 'AC3', '并发冲突提示包含剩余时间', /剩余时间/.test(toastDesc), toastDesc);
+    check('AC3-conflict-status', 'AC3', '冲突后房源状态显示为已预留', '已预留', q('[data-field="status"]').textContent.trim());
+    ok('AC3-conflict-disabled', 'AC3', '冲突后预留按钮变为置灰', q('[data-testid="reserve-button"]').disabled === true, '');
+
+    /* ---------- AC4：已延长 1 次 → 延长按钮置灰 ---------- */
+    fresh('reserved_extended', M.actors.me);
+    var extBtn = q('[data-testid="extend-button"]');
+    ok('AC4-disabled', 'AC4', '已延长 1 次后延长按钮置灰', extBtn.disabled === true, 'disabled=' + extBtn.disabled);
+    check('AC4-count', 'AC4', '侧栏显示延长次数 1/1', '1 / 1', q('[data-field="extend-count"]').textContent.trim());
+    ok('AC4-hint', 'AC4', '置灰原因提示为已达上限', q('[data-field="action-hint"]').textContent.indexOf(D.ERROR_MESSAGE.EXTEND_LIMIT_REACHED) >= 0, q('[data-field="action-hint"]').textContent);
+
+    /* ---------- AC4：未延长时可延长一次，延长后置灰 ---------- */
+    fresh('reserved_mine', M.actors.me);
+    ok('AC4-enabled-before', 'AC4', '未延长时延长按钮可点', q('[data-testid="extend-button"]').disabled === false, '');
+    click(q('[data-testid="extend-button"]'));
+    check('AC4-count-after', 'AC4', '延长后次数变为 1/1', '1 / 1', q('[data-field="extend-count"]').textContent.trim());
+    ok('AC4-disabled-after', 'AC4', '延长后延长按钮置灰', q('[data-testid="extend-button"]').disabled === true, '');
+
+    /* ---------- 释放：仅预留人或主管可操作 ---------- */
+    fresh('reserved_mine', M.actors.me);
+    ok('REL-holder-can', 'REL', '预留人可释放', q('[data-testid="release-button"]').disabled === false, '');
+    click(q('[data-testid="release-button"]'));
+    ok('REL-modal', 'REL', '释放弹窗已打开', !!q('[data-modal="release"]'), '');
+    click(q('[data-testid="release-confirm"]'));
+    check('REL-status', 'REL', '释放后状态回到空置', '空置', q('[data-field="status"]').textContent.trim());
+
+    fresh('reserved', M.actors.me);
+    ok('REL-other-blocked', 'REL', '非预留人不可释放', q('[data-testid="release-button"]').disabled === true, '');
+    fresh('reserved', M.actors.supervisor);
+    ok('REL-supervisor-can', 'REL', '主管可释放', q('[data-testid="release-button"]').disabled === false, '');
+
+    /* ---------- 锁定：创建报价自动锁定并显示报价编号 ---------- */
+    fresh('vacant', M.actors.me);
+    click(q('[data-testid="lock-button"]'));
+    check('LOCK-status', 'LOCK', '创建报价后状态变为已锁定', '已锁定', q('[data-field="status"]').textContent.trim());
+    var quoteCode = q('[data-field="quote-code"]').textContent.trim();
+    ok('LOCK-quote', 'LOCK', '侧栏显示关联报价编号', /^QT-/.test(quoteCode), quoteCode);
+
+    /* ---------- 已出租：显示租户企业与合同到期日 ---------- */
+    fresh('leased', M.actors.me);
+    check('LEASE-tenant', 'LEASE', '显示租户企业', '虚构企业·南屿智能（示例）', q('[data-field="tenant-name"]').textContent.trim());
+    check('LEASE-contract', 'LEASE', '显示合同到期日', '2027-03-31', q('[data-field="contract-end"]').textContent.trim());
+
+    /* ---------- 边界状态：照片缺失 / 状态历史为空 ---------- */
+    fresh('photo_missing', M.actors.me);
+    check('EDGE-photo-missing', 'EDGE', '照片缺失位数量', '2', String(qa('.photos .photo[data-photo-state="missing"]').length));
+    check('EDGE-photo-total', 'EDGE', '照片位总数仍为 4', '4', String(qa('.photos .photo').length));
+    fresh('history_empty', M.actors.me);
+    ok('EDGE-history-empty', 'EDGE', '状态历史为空时显示空态', !!q('[data-block="history-empty"]'), '');
+
+    document.getElementById('test-results').textContent = JSON.stringify(results);
+  }
+
+  window.addEventListener('load', function () {
+    try {
+      run();
+    } catch (e) {
+      results.push({ id: 'FATAL', ac: '-', name: '测试执行异常', expected: '-', actual: String(e && e.stack || e), pass: false, detail: '' });
+      document.getElementById('test-results').textContent = JSON.stringify(results);
+    }
+  });
+})();
+</script>
+</body>
+</html>

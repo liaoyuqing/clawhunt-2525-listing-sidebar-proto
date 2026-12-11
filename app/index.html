@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>房态页 · 房源侧栏原型（会员空间平台 · S1-PROTO-021）</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="app">
+  <main class="floorplan">
+    <h1>房态页（示例园区·甲座 12 层）</h1>
+    <p class="sub">点击任一房源色块，右侧打开 480px 房源侧栏原型。全部为虚构演示数据。</p>
+    <div class="legend">
+      <span><i class="dot vacant"></i>空置</span>
+      <span><i class="dot reserved"></i>已预留</span>
+      <span><i class="dot locked"></i>已锁定</span>
+      <span><i class="dot leased"></i>已出租</span>
+    </div>
+    <div class="grid" id="floor-grid"></div>
+    <p class="sub" style="margin-top:24px">
+      侧栏支持：预留（关联线索 + 1-7 天，默认 3 天）、延长预留（最多 1 次）、释放（仅预留人或主管）、创建报价自动锁定。
+      并发冲突演示：在地址后追加 <code>?conflict=1</code> 会模拟「他人抢先预留」。
+    </p>
+  </main>
+  <div id="sidebar-root"></div>
+</div>
+<div id="layer"></div>
+<script src="assets/domain.js"></script>
+<script src="assets/mock-data.js"></script>
+<script src="assets/mock-api.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var M = window.ProtoMock;
+  var cells = [
+    { key: 'vacant', code: '甲-A-1203', status: 'vacant', label: '空置' },
+    { key: 'reserved', code: '甲-A-1205', status: 'reserved', label: '已预留' },
+    { key: 'reserved_mine', code: '甲-A-1207', status: 'reserved', label: '已预留（本人）' },
+    { key: 'reserved_extended', code: '甲-A-1209', status: 'reserved', label: '已预留（已延长 1 次）' },
+    { key: 'locked', code: '甲-A-1211', status: 'locked', label: '已锁定' },
+    { key: 'leased', code: '甲-A-1215', status: 'leased', label: '已出租' },
+    { key: 'photo_missing', code: '甲-A-1217', status: 'vacant', label: '空置（照片缺失）' },
+    { key: 'history_empty', code: '甲-A-1219', status: 'vacant', label: '空置（历史为空）' }
+  ];
+  var grid = document.getElementById('floor-grid');
+  grid.innerHTML = cells.map(function (c) {
+    return '<button type="button" class="cell ' + c.status + '" data-listing="' + c.key + '" data-testid="cell-' + c.key + '">' +
+      '<b>' + c.code + '</b><small>' + c.label + '</small></button>';
+  }).join('');
+  grid.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('[data-listing]');
+    if (!btn) return;
+    window.ProtoApp.state.listingKey = btn.getAttribute('data-listing');
+    var root = document.getElementById('sidebar-root');
+    var v = window.ProtoApp.renderSidebarInto(root);
+    window.ProtoApp.bindSidebar(root);
+    window.ProtoApp.setHint(v);
+  });
+})();
+</script>
+</body>
+</html>
