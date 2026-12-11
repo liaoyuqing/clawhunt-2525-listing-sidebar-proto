@@ -2,7 +2,7 @@
 # 字段：AC | 状态项 | 期望值 | 实测值 | 证据文件
 # DOM 实测来源：docs/checks/dom-tests.json（无头浏览器真实点击，63 条用例，通过 63，失败 0）
 # 截图来源：docs/screenshots/manifest.json（14 张真实截取 PNG）
-# 生成时间：2026-12-11T02:34:55.299Z
+# 生成时间：2026-12-11T02:56:01.367Z
 
 AC1 | 状态 vacant 的侧栏状态标签正确 | 空置 | 空置 | docs/screenshots/01-state-vacant.png | PASS
 AC1 | 状态 vacant 的徽标 class 正确 | vacant | vacant | docs/checks/dom-tests.json | PASS

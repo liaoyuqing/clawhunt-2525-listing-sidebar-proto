@@ -2,7 +2,7 @@
   "runner": "tests/run-dom-tests.cjs",
   "browser": "msedge.exe",
   "harness": "tests/dom-harness.html",
-  "generatedAt": "2026-12-11T02:34:33.683Z",
+  "generatedAt": "2026-12-11T02:55:39.307Z",
   "total": 63,
   "passed": 63,
   "failed": 0,

@@ -72,6 +72,13 @@ function toUrl(file, query) {
   return query ? base + '?' + query : base;
 }
 
+/* 清单里只记仓库内相对路径（app/xxx.html?查询串），
+ * 不记本机绝对路径：清单要能跟着仓库走，换机器打开也能定位到同一个页面。 */
+function toRelUrl(file, query) {
+  const rel = path.relative(ROOT, file).replace(/\\/g, '/');
+  return query ? rel + '?' + query : rel;
+}
+
 function main() {
   const browser = findBrowser();
   if (!browser) {
@@ -109,7 +116,7 @@ function main() {
       console.error((res.stderr || '').slice(0, 500));
       continue;
     }
-    manifest.push({ file: 'docs/screenshots/' + shot.file, bytes: size, url: url, desc: shot.desc });
+    manifest.push({ file: 'docs/screenshots/' + shot.file, bytes: size, url: toRelUrl(page, shot.query), desc: shot.desc });
     console.log('[OK] ' + shot.file + '  ' + size + ' bytes  ' + shot.w + 'x' + shot.h);
   }
 

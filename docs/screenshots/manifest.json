@@ -1,90 +1,90 @@
 {
-  "generatedAt": "2026-12-11T02:34:54.882Z",
+  "generatedAt": "2026-12-11T02:56:00.887Z",
   "browser": "msedge.exe",
   "count": 14,
   "shots": [
     {
       "file": "docs/screenshots/01-state-vacant.png",
       "bytes": 60573,
-      "url": "file:///E:/AI接单/Clawhunt/delivery/work/2525/repo/app/sidebar.html?listing=vacant",
+      "url": "app/sidebar.html?listing=vacant",
       "desc": "AC1 画板1 空置：房源基础信息、4 个实景照片位、目录价 24,000 元/工位·月、状态历史 3 条、底部「预留/延长预留/释放/创建报价并锁定」四个按钮"
     },
     {
       "file": "docs/screenshots/02-state-reserved.png",
       "bytes": 69925,
-      "url": "file:///E:/AI接单/Clawhunt/delivery/work/2525/repo/app/sidebar.html?listing=reserved",
+      "url": "app/sidebar.html?listing=reserved",
       "desc": "AC1+AC3 画板2 已预留（他人）：状态标签「已预留」，提示区显示预留人「周明轩（演示账号）（他人）」与剩余时间 23 小时 30 分钟，「预留」按钮置灰并给出置灰原因"
     },
     {
       "file": "docs/screenshots/03-state-locked.png",
       "bytes": 64546,
-      "url": "file:///E:/AI接单/Clawhunt/delivery/work/2525/repo/app/sidebar.html?listing=locked",
+      "url": "app/sidebar.html?listing=locked",
       "desc": "AC1 画板3 已锁定：状态标签「已锁定」，提示区显示关联报价编号 QT-2026-1187 与「创建报价时自动锁定」说明"
     },
     {
       "file": "docs/screenshots/04-state-leased.png",
       "bytes": 65273,
-      "url": "file:///E:/AI接单/Clawhunt/delivery/work/2525/repo/app/sidebar.html?listing=leased",
+      "url": "app/sidebar.html?listing=leased",
       "desc": "AC1 画板4 已出租：状态标签「已出租」，提示区显示租户企业「虚构企业·南屿智能（示例）」与合同到期日 2027-03-31"
     },
     {
       "file": "docs/screenshots/05-reserve-modal.png",
       "bytes": 42827,
-      "url": "file:///E:/AI接单/Clawhunt/delivery/work/2525/repo/app/sidebar.html?listing=vacant&modal=reserve",
+      "url": "app/sidebar.html?listing=vacant&modal=reserve",
       "desc": "AC2 预留弹窗：关联线索下拉（3 条虚构线索）、预留天数 1-7 天共 7 个单选项且默认高亮 3 天、摘要显示「将被预留 3 天」与到期时间"
     },
     {
       "file": "docs/screenshots/06-reserve-modal-7days.png",
       "bytes": 42770,
-      "url": "file:///E:/AI接单/Clawhunt/delivery/work/2525/repo/app/sidebar.html?listing=vacant&modal=reserve&days=7",
+      "url": "app/sidebar.html?listing=vacant&modal=reserve&days=7",
       "desc": "AC2 预留弹窗切换到 7 天：单选高亮第 7 项，摘要「将被预留 7 天」，到期时间顺延 7 天"
     },
     {
       "file": "docs/screenshots/07-reserved-other-locked.png",
       "bytes": 69845,
-      "url": "file:///E:/AI接单/Clawhunt/delivery/work/2525/repo/app/sidebar.html?listing=reserved&now=2026-12-11T20:00:00%2B08:00",
+      "url": "app/sidebar.html?listing=reserved&now=2026-12-11T20:00:00%2B08:00",
       "desc": "AC3 他人已预留（把演示当前时间设为 2026-12-11 20:00，剩余时间随当前时间实时算成 13 小时 30 分钟）：预留按钮为灰色禁用态，底部提示写明「该房源已被 周明轩（演示账号）预留，无法再次预留」"
     },
     {
       "file": "docs/screenshots/08-extend-disabled.png",
       "bytes": 69985,
-      "url": "file:///E:/AI接单/Clawhunt/delivery/work/2525/repo/app/sidebar.html?listing=reserved_extended",
+      "url": "app/sidebar.html?listing=reserved_extended",
       "desc": "AC4 已延长 1 次的预留：延长预留按钮为灰色禁用态，提示区「延长次数 1 / 1」，底部提示写明「该预留已延长过 1 次，不能再次延长」"
     },
     {
       "file": "docs/screenshots/09-release-modal.png",
       "bytes": 41897,
-      "url": "file:///E:/AI接单/Clawhunt/delivery/work/2525/repo/app/sidebar.html?listing=reserved_mine&modal=release",
+      "url": "app/sidebar.html?listing=reserved_mine&modal=release",
       "desc": "释放弹窗：确认释放房源 甲-A-1207 的预留，展示当前预留人，说明释放后回到空置"
     },
     {
       "file": "docs/screenshots/10-conflict-toast.png",
       "bytes": 56292,
-      "url": "file:///E:/AI接单/Clawhunt/delivery/work/2525/repo/app/sidebar.html?listing=vacant&conflict=1",
+      "url": "app/sidebar.html?listing=vacant&conflict=1",
       "desc": "AC3 并发冲突：模拟他人抢先预留后，后提交者看到「已被他人预留」提示条，含预留人与剩余时间"
     },
     {
       "file": "docs/screenshots/11-photo-missing.png",
       "bytes": 48072,
-      "url": "file:///E:/AI接单/Clawhunt/delivery/work/2525/repo/app/sidebar.html?listing=photo_missing",
+      "url": "app/sidebar.html?listing=photo_missing",
       "desc": "边界态 照片缺失：4 个照片位中 2 个显示虚线「照片缺失」提示"
     },
     {
       "file": "docs/screenshots/12-history-empty.png",
       "bytes": 50671,
-      "url": "file:///E:/AI接单/Clawhunt/delivery/work/2525/repo/app/sidebar.html?listing=history_empty",
+      "url": "app/sidebar.html?listing=history_empty",
       "desc": "边界态 状态历史为空：历史区块显示「暂无状态变更记录」空态"
     },
     {
       "file": "docs/screenshots/13-error-toast.png",
       "bytes": 44143,
-      "url": "file:///E:/AI接单/Clawhunt/delivery/work/2525/repo/app/sidebar.html?listing=vacant&error=1",
+      "url": "app/sidebar.html?listing=vacant&error=1",
       "desc": "边界态 操作失败/报错：顶部提示条显示「操作失败：服务暂时不可用，请稍后重试」"
     },
     {
       "file": "docs/screenshots/14-boards-overview.png",
       "bytes": 140222,
-      "url": "file:///E:/AI接单/Clawhunt/delivery/work/2525/repo/app/boards.html",
+      "url": "app/boards.html",
       "desc": "画板总览页：并排展示空置/已预留/已预留（本人）/已预留（已延长 1 次）/已锁定/已出租/照片缺失/状态历史为空 共 8 块 480px 侧栏画板"
     }
   ]
